@@ -11,6 +11,7 @@ Accessor: `client.AccessPoints` · Source: `src/AmazonEfs/Api/AccessPoints.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateAccessPoint(CreateAccessPointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AccessPointDescription`
+- **Result**: `Task<ApiResult<AccessPointDescription, CreateAccessPointError>> CreateAccessPointAsResult(CreateAccessPointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAccessPointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetAccessPointLimitExceeded([NotNullWhen(true)] out AccessPointLimitExceeded? value)` [403] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetAccessPointAlreadyExists([NotNullWhen(true)] out AccessPointAlreadyExists? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.AccessPoints` · Source: `src/AmazonEfs/Api/AccessPoints.cs` �
 - **Signature**: `DeleteAccessPoint(DeleteAccessPointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccessPointId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteAccessPointError>> DeleteAccessPointAsResult(DeleteAccessPointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccessPointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetAccessPointNotFound([NotNullWhen(true)] out AccessPointNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.AccessPoints` · Source: `src/AmazonEfs/Api/AccessPoints.cs` �
 - **Signature**: `DescribeAccessPoints(DescribeAccessPointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxResults` ← `MaxResults`, `NextToken` ← `NextToken`, `AccessPointId` ← `AccessPointId`, `FileSystemId` ← `FileSystemId`
 - **Returns**: `DescribeAccessPointsResponse`
+- **Result**: `Task<ApiResult<DescribeAccessPointsResponse, DescribeAccessPointsError>> DescribeAccessPointsAsResult(DescribeAccessPointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAccessPointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetAccessPointNotFound([NotNullWhen(true)] out AccessPointNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

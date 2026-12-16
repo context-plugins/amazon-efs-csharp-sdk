@@ -11,6 +11,7 @@ Accessor: `client.Filesystems` · Source: `src/AmazonEfs/Api/Filesystems.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateFileSystem(CreateFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `FileSystemDescription`
+- **Result**: `Task<ApiResult<FileSystemDescription, CreateFileSystemError>> CreateFileSystemAsResult(CreateFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFileSystemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemLimitExceeded([NotNullWhen(true)] out FileSystemLimitExceeded? value)` [403] · `TryGetFileSystemAlreadyExists([NotNullWhen(true)] out FileSystemAlreadyExists? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetInsufficientThroughputCapacity([NotNullWhen(true)] out InsufficientThroughputCapacity? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Filesystems` · Source: `src/AmazonEfs/Api/Filesystems.cs` · 
 - **Signature**: `DeleteFileSystem(DeleteFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteFileSystemError>> DeleteFileSystemAsResult(DeleteFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFileSystemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetFileSystemInUse([NotNullWhen(true)] out FileSystemInUse? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Filesystems` · Source: `src/AmazonEfs/Api/Filesystems.cs` · 
 - **Signature**: `DescribeFileSystems(DescribeFileSystemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxItems` ← `MaxItems`, `Marker` ← `Marker`, `CreationToken` ← `CreationToken`, `FileSystemId` ← `FileSystemId`
 - **Returns**: `DescribeFileSystemsResponse`
+- **Result**: `Task<ApiResult<DescribeFileSystemsResponse, DescribeFileSystemsError>> DescribeFileSystemsAsResult(DescribeFileSystemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFileSystemsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.Filesystems` · Source: `src/AmazonEfs/Api/Filesystems.cs` · 
 - **Signature**: `DescribeReplicationConfigurations(DescribeReplicationConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `FileSystemId` ← `FileSystemId`, `NextToken` ← `NextToken`, `MaxResults` ← `MaxResults`
 - **Returns**: `DescribeReplicationConfigurationsResponse`
+- **Result**: `Task<ApiResult<DescribeReplicationConfigurationsResponse, DescribeReplicationConfigurationsError>> DescribeReplicationConfigurationsAsResult(DescribeReplicationConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +90,7 @@ Accessor: `client.Filesystems` · Source: `src/AmazonEfs/Api/Filesystems.cs` · 
 - **Signature**: `UpdateFileSystem(UpdateFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `FileSystemDescription`
+- **Result**: `Task<ApiResult<FileSystemDescription, UpdateFileSystemError>> UpdateFileSystemAsResult(UpdateFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFileSystemError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetTooManyRequests([NotNullWhen(true)] out TooManyRequests? value)` [429] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetInsufficientThroughputCapacity([NotNullWhen(true)] out InsufficientThroughputCapacity? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateAccessPointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPoints.CreateAccessPointAsResult(new CreateAccessPointRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccessPointDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateAccessPointError> ex)
 **OnSuccess**: <code>[AccessPointDescription](src/AmazonEfs/Models/AccessPointDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[CreateAccessPointError](src/AmazonEfs/Errors/CreateAccessPointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccessPointDescription, CreateAccessPointError&gt;&gt; CreateAccessPointAsResult(CreateAccessPointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +144,33 @@ catch (ApiException<DeleteAccessPointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPoints.DeleteAccessPointAsResult(new DeleteAccessPointRequest
+{
+    AccessPointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DeleteAccessPointError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessPointError](src/AmazonEfs/Errors/DeleteAccessPointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteAccessPointError&gt;&gt; DeleteAccessPointAsResult(DeleteAccessPointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -184,6 +239,30 @@ catch (ApiException<DescribeAccessPointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPoints.DescribeAccessPointsAsResult(new DescribeAccessPointsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAccessPointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -202,6 +281,8 @@ catch (ApiException<DescribeAccessPointsError> ex)
 **OnSuccess**: <code>[DescribeAccessPointsResponse](src/AmazonEfs/Models/DescribeAccessPointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeAccessPointsError](src/AmazonEfs/Errors/DescribeAccessPointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAccessPointsResponse, DescribeAccessPointsError&gt;&gt; DescribeAccessPointsAsResult(DescribeAccessPointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -254,6 +335,30 @@ catch (ApiException<CreateFileSystemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filesystems.CreateFileSystemAsResult(new CreateFileSystemRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FileSystemDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -272,6 +377,8 @@ catch (ApiException<CreateFileSystemError> ex)
 **OnSuccess**: <code>[FileSystemDescription](src/AmazonEfs/Models/FileSystemDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[CreateFileSystemError](src/AmazonEfs/Errors/CreateFileSystemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FileSystemDescription, CreateFileSystemError&gt;&gt; CreateFileSystemAsResult(CreateFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -323,6 +430,33 @@ catch (ApiException<DeleteFileSystemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filesystems.DeleteFileSystemAsResult(new DeleteFileSystemRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -341,6 +475,8 @@ catch (ApiException<DeleteFileSystemError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DeleteFileSystemError](src/AmazonEfs/Errors/DeleteFileSystemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteFileSystemError&gt;&gt; DeleteFileSystemAsResult(DeleteFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -389,6 +525,30 @@ catch (ApiException<DescribeFileSystemsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filesystems.DescribeFileSystemsAsResult(new DescribeFileSystemsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFileSystemsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -407,6 +567,8 @@ catch (ApiException<DescribeFileSystemsError> ex)
 **OnSuccess**: <code>[DescribeFileSystemsResponse](src/AmazonEfs/Models/DescribeFileSystemsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeFileSystemsError](src/AmazonEfs/Errors/DescribeFileSystemsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFileSystemsResponse, DescribeFileSystemsError&gt;&gt; DescribeFileSystemsAsResult(DescribeFileSystemsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -456,6 +618,31 @@ catch (ApiException<DescribeReplicationConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filesystems.DescribeReplicationConfigurationsAsResult(
+    new DescribeReplicationConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReplicationConfigurationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -474,6 +661,8 @@ catch (ApiException<DescribeReplicationConfigurationsError> ex)
 **OnSuccess**: <code>[DescribeReplicationConfigurationsResponse](src/AmazonEfs/Models/DescribeReplicationConfigurationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationConfigurationsError](src/AmazonEfs/Errors/DescribeReplicationConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReplicationConfigurationsResponse, DescribeReplicationConfigurationsError&gt;&gt; DescribeReplicationConfigurationsAsResult(DescribeReplicationConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -525,6 +714,33 @@ catch (ApiException<UpdateFileSystemError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Filesystems.UpdateFileSystemAsResult(new UpdateFileSystemRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FileSystemDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -543,6 +759,8 @@ catch (ApiException<UpdateFileSystemError> ex)
 **OnSuccess**: <code>[FileSystemDescription](src/AmazonEfs/Models/FileSystemDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[UpdateFileSystemError](src/AmazonEfs/Errors/UpdateFileSystemError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FileSystemDescription, UpdateFileSystemError&gt;&gt; UpdateFileSystemAsResult(UpdateFileSystemRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -598,6 +816,33 @@ catch (ApiException<CreateMountTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MountTargets.CreateMountTargetAsResult(new CreateMountTargetRequest
+{
+    Body = new MountTargets201521Request { FileSystemId = "fs-01234567", SubnetId = "subnet-1234abcd" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MountTargetDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAvailabilityZonesMismatch(out var payload))
+    {
+        // TODO: Handle 'payload' of type AvailabilityZonesMismatch
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -616,6 +861,8 @@ catch (ApiException<CreateMountTargetError> ex)
 **OnSuccess**: <code>[MountTargetDescription](src/AmazonEfs/Models/MountTargetDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[CreateMountTargetError](src/AmazonEfs/Errors/CreateMountTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MountTargetDescription, CreateMountTargetError&gt;&gt; CreateMountTargetAsResult(CreateMountTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -667,6 +914,33 @@ catch (ApiException<DeleteMountTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MountTargets.DeleteMountTargetAsResult(new DeleteMountTargetRequest
+{
+    MountTargetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -685,6 +959,8 @@ catch (ApiException<DeleteMountTargetError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DeleteMountTargetError](src/AmazonEfs/Errors/DeleteMountTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteMountTargetError&gt;&gt; DeleteMountTargetAsResult(DeleteMountTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -733,6 +1009,30 @@ catch (ApiException<DescribeMountTargetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MountTargets.DescribeMountTargetsAsResult(new DescribeMountTargetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeMountTargetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -751,6 +1051,8 @@ catch (ApiException<DescribeMountTargetsError> ex)
 **OnSuccess**: <code>[DescribeMountTargetsResponse](src/AmazonEfs/Models/DescribeMountTargetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeMountTargetsError](src/AmazonEfs/Errors/DescribeMountTargetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeMountTargetsResponse, DescribeMountTargetsError&gt;&gt; DescribeMountTargetsAsResult(DescribeMountTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -806,6 +1108,33 @@ catch (ApiException<CreateReplicationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateReplicationConfigurationAsResult(new CreateReplicationConfigurationRequest
+{
+    SourceFileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReplicationConfigurationDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -824,6 +1153,8 @@ catch (ApiException<CreateReplicationConfigurationError> ex)
 **OnSuccess**: <code>[ReplicationConfigurationDescription](src/AmazonEfs/Models/ReplicationConfigurationDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationConfigurationError](src/AmazonEfs/Errors/CreateReplicationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReplicationConfigurationDescription, CreateReplicationConfigurationError&gt;&gt; CreateReplicationConfigurationAsResult(CreateReplicationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -876,6 +1207,34 @@ catch (ApiException<CreateTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateTagsAsResult(new CreateTagsRequest
+{
+    FileSystemId = "some example string",
+    Body = new CreateTags201521Request { Tags = [new Tag { Key = "Name", Value = "MyFileSystem" }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -894,6 +1253,8 @@ catch (ApiException<CreateTagsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[CreateTagsError](src/AmazonEfs/Errors/CreateTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, CreateTagsError&gt;&gt; CreateTagsAsResult(CreateTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -945,6 +1306,33 @@ catch (ApiException<DeleteReplicationConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteReplicationConfigurationAsResult(new DeleteReplicationConfigurationRequest
+{
+    SourceFileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -963,6 +1351,8 @@ catch (ApiException<DeleteReplicationConfigurationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationConfigurationError](src/AmazonEfs/Errors/DeleteReplicationConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteReplicationConfigurationError&gt;&gt; DeleteReplicationConfigurationAsResult(DeleteReplicationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1015,6 +1405,34 @@ catch (ApiException<DeleteTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteTagsAsResult(new DeleteTagsRequest
+{
+    FileSystemId = "some example string",
+    Body = new DeleteTags201521Request { TagKeys = ["Name"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1033,6 +1451,8 @@ catch (ApiException<DeleteTagsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DeleteTagsError](src/AmazonEfs/Errors/DeleteTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteTagsError&gt;&gt; DeleteTagsAsResult(DeleteTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1081,6 +1501,30 @@ catch (ApiException<DescribeAccountPreferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeAccountPreferencesAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAccountPreferencesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInternalServerError(out var payload))
+    {
+        // TODO: Handle 'payload' of type InternalServerError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1089,6 +1533,8 @@ catch (ApiException<DescribeAccountPreferencesError> ex)
 **OnSuccess**: <code>[DescribeAccountPreferencesResponse](src/AmazonEfs/Models/DescribeAccountPreferencesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeAccountPreferencesError](src/AmazonEfs/Errors/DescribeAccountPreferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAccountPreferencesResponse, DescribeAccountPreferencesError&gt;&gt; DescribeAccountPreferencesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1140,6 +1586,33 @@ catch (ApiException<DescribeBackupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeBackupPolicyAsResult(new DescribeBackupPolicyRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BackupPolicyDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1158,6 +1631,8 @@ catch (ApiException<DescribeBackupPolicyError> ex)
 **OnSuccess**: <code>[BackupPolicyDescription](src/AmazonEfs/Models/BackupPolicyDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeBackupPolicyError](src/AmazonEfs/Errors/DescribeBackupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BackupPolicyDescription, DescribeBackupPolicyError&gt;&gt; DescribeBackupPolicyAsResult(DescribeBackupPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1209,6 +1684,33 @@ catch (ApiException<DescribeLifecycleConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeLifecycleConfigurationAsResult(new DescribeLifecycleConfigurationRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LifecycleConfigurationDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1227,6 +1729,8 @@ catch (ApiException<DescribeLifecycleConfigurationError> ex)
 **OnSuccess**: <code>[LifecycleConfigurationDescription](src/AmazonEfs/Models/LifecycleConfigurationDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeLifecycleConfigurationError](src/AmazonEfs/Errors/DescribeLifecycleConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LifecycleConfigurationDescription, DescribeLifecycleConfigurationError&gt;&gt; DescribeLifecycleConfigurationAsResult(DescribeLifecycleConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1276,6 +1780,31 @@ catch (ApiException<DescribeMountTargetSecurityGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMountTargetSecurityGroupsAsResult(
+    new DescribeMountTargetSecurityGroupsRequest { MountTargetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeMountTargetSecurityGroupsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1294,6 +1823,8 @@ catch (ApiException<DescribeMountTargetSecurityGroupsError> ex)
 **OnSuccess**: <code>[DescribeMountTargetSecurityGroupsResponse](src/AmazonEfs/Models/DescribeMountTargetSecurityGroupsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeMountTargetSecurityGroupsError](src/AmazonEfs/Errors/DescribeMountTargetSecurityGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeMountTargetSecurityGroupsResponse, DescribeMountTargetSecurityGroupsError&gt;&gt; DescribeMountTargetSecurityGroupsAsResult(DescribeMountTargetSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1345,6 +1876,33 @@ catch (ApiException<DescribeTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeTagsAsResult(new DescribeTagsRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1363,6 +1921,8 @@ catch (ApiException<DescribeTagsError> ex)
 **OnSuccess**: <code>[DescribeTagsResponse](src/AmazonEfs/Models/DescribeTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeTagsError](src/AmazonEfs/Errors/DescribeTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTagsResponse, DescribeTagsError&gt;&gt; DescribeTagsAsResult(DescribeTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1415,6 +1975,34 @@ catch (ApiException<ModifyMountTargetSecurityGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyMountTargetSecurityGroupsAsResult(new ModifyMountTargetSecurityGroupsRequest
+{
+    MountTargetId = "some example string",
+    Body = new MountTargetsSecurityGroups201521Request { SecurityGroups = ["sg-abcd1234"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1433,6 +2021,8 @@ catch (ApiException<ModifyMountTargetSecurityGroupsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[ModifyMountTargetSecurityGroupsError](src/AmazonEfs/Errors/ModifyMountTargetSecurityGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, ModifyMountTargetSecurityGroupsError&gt;&gt; ModifyMountTargetSecurityGroupsAsResult(ModifyMountTargetSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1481,6 +2071,30 @@ catch (ApiException<PutAccountPreferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutAccountPreferencesAsResult(new PutAccountPreferencesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutAccountPreferencesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1499,6 +2113,8 @@ catch (ApiException<PutAccountPreferencesError> ex)
 **OnSuccess**: <code>[PutAccountPreferencesResponse](src/AmazonEfs/Models/PutAccountPreferencesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[PutAccountPreferencesError](src/AmazonEfs/Errors/PutAccountPreferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutAccountPreferencesResponse, PutAccountPreferencesError&gt;&gt; PutAccountPreferencesAsResult(PutAccountPreferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1550,6 +2166,33 @@ catch (ApiException<PutBackupPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutBackupPolicyAsResult(new PutBackupPolicyRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BackupPolicyDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1568,6 +2211,8 @@ catch (ApiException<PutBackupPolicyError> ex)
 **OnSuccess**: <code>[BackupPolicyDescription](src/AmazonEfs/Models/BackupPolicyDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[PutBackupPolicyError](src/AmazonEfs/Errors/PutBackupPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BackupPolicyDescription, PutBackupPolicyError&gt;&gt; PutBackupPolicyAsResult(PutBackupPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1623,6 +2268,37 @@ catch (ApiException<PutLifecycleConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutLifecycleConfigurationAsResult(new PutLifecycleConfigurationRequest
+{
+    FileSystemId = "some example string",
+    Body = new FileSystemsLifecycleConfiguration201521Request
+    {
+        LifecyclePolicies = [new LifecyclePolicy { TransitionToIa = TransitionToIa.After30Days }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LifecycleConfigurationDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1641,6 +2317,8 @@ catch (ApiException<PutLifecycleConfigurationError> ex)
 **OnSuccess**: <code>[LifecycleConfigurationDescription](src/AmazonEfs/Models/LifecycleConfigurationDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[PutLifecycleConfigurationError](src/AmazonEfs/Errors/PutLifecycleConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LifecycleConfigurationDescription, PutLifecycleConfigurationError&gt;&gt; PutLifecycleConfigurationAsResult(PutLifecycleConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1692,6 +2370,33 @@ catch (ApiException<UpdateFileSystemProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateFileSystemProtectionAsResult(new UpdateFileSystemProtectionRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FileSystemProtectionDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1710,6 +2415,8 @@ catch (ApiException<UpdateFileSystemProtectionError> ex)
 **OnSuccess**: <code>[FileSystemProtectionDescription](src/AmazonEfs/Models/FileSystemProtectionDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[UpdateFileSystemProtectionError](src/AmazonEfs/Errors/UpdateFileSystemProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FileSystemProtectionDescription, UpdateFileSystemProtectionError&gt;&gt; UpdateFileSystemProtectionAsResult(UpdateFileSystemProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1765,6 +2472,33 @@ catch (ApiException<DeleteFileSystemPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.DeleteFileSystemPolicyAsResult(new DeleteFileSystemPolicyRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1783,6 +2517,8 @@ catch (ApiException<DeleteFileSystemPolicyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DeleteFileSystemPolicyError](src/AmazonEfs/Errors/DeleteFileSystemPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteFileSystemPolicyError&gt;&gt; DeleteFileSystemPolicyAsResult(DeleteFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1834,6 +2570,33 @@ catch (ApiException<DescribeFileSystemPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.DescribeFileSystemPolicyAsResult(new DescribeFileSystemPolicyRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FileSystemPolicyDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1852,6 +2615,8 @@ catch (ApiException<DescribeFileSystemPolicyError> ex)
 **OnSuccess**: <code>[FileSystemPolicyDescription](src/AmazonEfs/Models/FileSystemPolicyDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[DescribeFileSystemPolicyError](src/AmazonEfs/Errors/DescribeFileSystemPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FileSystemPolicyDescription, DescribeFileSystemPolicyError&gt;&gt; DescribeFileSystemPolicyAsResult(DescribeFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1903,6 +2668,33 @@ catch (ApiException<PutFileSystemPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.PutFileSystemPolicyAsResult(new PutFileSystemPolicyRequest
+{
+    FileSystemId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FileSystemPolicyDescription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1921,6 +2713,8 @@ catch (ApiException<PutFileSystemPolicyError> ex)
 **OnSuccess**: <code>[FileSystemPolicyDescription](src/AmazonEfs/Models/FileSystemPolicyDescription.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[PutFileSystemPolicyError](src/AmazonEfs/Errors/PutFileSystemPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FileSystemPolicyDescription, PutFileSystemPolicyError&gt;&gt; PutFileSystemPolicyAsResult(PutFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1976,6 +2770,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceTags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1994,6 +2815,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonEfs/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEfs/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2042,6 +2865,33 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceTags.TagResourceAsResult(new TagResourceRequest
+{
+    ResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2060,6 +2910,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEfs/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2112,6 +2964,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourceTags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceId = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequest(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequest
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2130,6 +3010,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonEfs/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEfs/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

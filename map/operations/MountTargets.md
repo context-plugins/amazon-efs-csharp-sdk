@@ -11,6 +11,7 @@ Accessor: `client.MountTargets` · Source: `src/AmazonEfs/Api/MountTargets.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateMountTarget(CreateMountTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `MountTargetDescription`
+- **Result**: `Task<ApiResult<MountTargetDescription, CreateMountTargetError>> CreateMountTargetAsResult(CreateMountTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMountTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAvailabilityZonesMismatch([NotNullWhen(true)] out AvailabilityZonesMismatch? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.MountTargets` · Source: `src/AmazonEfs/Api/MountTargets.cs` �
 - **Signature**: `DeleteMountTarget(DeleteMountTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MountTargetId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteMountTargetError>> DeleteMountTargetAsResult(DeleteMountTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMountTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetMountTargetNotFound([NotNullWhen(true)] out MountTargetNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetDependencyTimeout([NotNullWhen(true)] out DependencyTimeout? value)` [504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.MountTargets` · Source: `src/AmazonEfs/Api/MountTargets.cs` �
 - **Signature**: `DescribeMountTargets(DescribeMountTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `MaxItems` ← `MaxItems`, `Marker` ← `Marker`, `FileSystemId` ← `FileSystemId`, `MountTargetId` ← `MountTargetId`, `AccessPointId` ← `AccessPointId`
 - **Returns**: `DescribeMountTargetsResponse`
+- **Result**: `Task<ApiResult<DescribeMountTargetsResponse, DescribeMountTargetsError>> DescribeMountTargetsAsResult(DescribeMountTargetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMountTargetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetAccessPointNotFound([NotNullWhen(true)] out AccessPointNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

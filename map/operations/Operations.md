@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `CreateReplicationConfiguration(CreateReplicationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SourceFileSystemId`
 - **Returns**: `ReplicationConfigurationDescription`
+- **Result**: `Task<ApiResult<ReplicationConfigurationDescription, CreateReplicationConfigurationError>> CreateReplicationConfigurationAsResult(CreateReplicationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemLimitExceeded([NotNullWhen(true)] out FileSystemLimitExceeded? value)` [403] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetInsufficientThroughputCapacity([NotNullWhen(true)] out InsufficientThroughputCapacity? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `CreateTags(CreateTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, CreateTagsError>> CreateTagsAsResult(CreateTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
   - required: `SourceFileSystemId`
 - **Query params (wire ← C#)**: `deletionMode` ← `DeletionMode`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteReplicationConfigurationError>> DeleteReplicationConfigurationAsResult(DeleteReplicationConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `DeleteTags(DeleteTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteTagsError>> DeleteTagsAsResult(DeleteTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeAccountPreferences(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeAccountPreferencesResponse`
+- **Result**: `Task<ApiResult<DescribeAccountPreferencesResponse, DescribeAccountPreferencesError>> DescribeAccountPreferencesAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAccountPreferencesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -103,6 +108,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `DescribeBackupPolicy(DescribeBackupPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `BackupPolicyDescription`
+- **Result**: `Task<ApiResult<BackupPolicyDescription, DescribeBackupPolicyError>> DescribeBackupPolicyAsResult(DescribeBackupPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeBackupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -121,6 +127,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `DescribeLifecycleConfiguration(DescribeLifecycleConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `LifecycleConfigurationDescription`
+- **Result**: `Task<ApiResult<LifecycleConfigurationDescription, DescribeLifecycleConfigurationError>> DescribeLifecycleConfigurationAsResult(DescribeLifecycleConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeLifecycleConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -139,6 +146,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `DescribeMountTargetSecurityGroups(DescribeMountTargetSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MountTargetId`
 - **Returns**: `DescribeMountTargetSecurityGroupsResponse`
+- **Result**: `Task<ApiResult<DescribeMountTargetSecurityGroupsResponse, DescribeMountTargetSecurityGroupsError>> DescribeMountTargetSecurityGroupsAsResult(DescribeMountTargetSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMountTargetSecurityGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetMountTargetNotFound([NotNullWhen(true)] out MountTargetNotFound? value)` [404] · `TryGetIncorrectMountTargetState([NotNullWhen(true)] out IncorrectMountTargetState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -159,6 +167,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
   - required: `FileSystemId`
 - **Query params (wire ← C#)**: `MaxItems` ← `MaxItems`, `Marker` ← `Marker`
 - **Returns**: `DescribeTagsResponse`
+- **Result**: `Task<ApiResult<DescribeTagsResponse, DescribeTagsError>> DescribeTagsAsResult(DescribeTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +186,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `ModifyMountTargetSecurityGroups(ModifyMountTargetSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MountTargetId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, ModifyMountTargetSecurityGroupsError>> ModifyMountTargetSecurityGroupsAsResult(ModifyMountTargetSecurityGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyMountTargetSecurityGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetMountTargetNotFound([NotNullWhen(true)] out MountTargetNotFound? value)` [404] · `TryGetIncorrectMountTargetState([NotNullWhen(true)] out IncorrectMountTargetState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -195,6 +205,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Auth**: `options.Sigv4`
 - **Signature**: `PutAccountPreferences(PutAccountPreferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PutAccountPreferencesResponse`
+- **Result**: `Task<ApiResult<PutAccountPreferencesResponse, PutAccountPreferencesError>> PutAccountPreferencesAsResult(PutAccountPreferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAccountPreferencesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -213,6 +224,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `PutBackupPolicy(PutBackupPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `BackupPolicyDescription`
+- **Result**: `Task<ApiResult<BackupPolicyDescription, PutBackupPolicyError>> PutBackupPolicyAsResult(PutBackupPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutBackupPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -233,6 +245,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `PutLifecycleConfiguration(PutLifecycleConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `LifecycleConfigurationDescription`
+- **Result**: `Task<ApiResult<LifecycleConfigurationDescription, PutLifecycleConfigurationError>> PutLifecycleConfigurationAsResult(PutLifecycleConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutLifecycleConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -253,6 +266,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEfs/Api/Operations.cs` · 14
 - **Signature**: `UpdateFileSystemProtection(UpdateFileSystemProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `FileSystemProtectionDescription`
+- **Result**: `Task<ApiResult<FileSystemProtectionDescription, UpdateFileSystemProtectionError>> UpdateFileSystemProtectionAsResult(UpdateFileSystemProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFileSystemProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetTooManyRequests([NotNullWhen(true)] out TooManyRequests? value)` [429] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetInsufficientThroughputCapacity([NotNullWhen(true)] out InsufficientThroughputCapacity? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Policy` · Source: `src/AmazonEfs/Api/Policy.cs` · 3 operatio
 - **Signature**: `DeleteFileSystemPolicy(DeleteFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteFileSystemPolicyError>> DeleteFileSystemPolicyAsResult(DeleteFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFileSystemPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Policy` · Source: `src/AmazonEfs/Api/Policy.cs` · 3 operatio
 - **Signature**: `DescribeFileSystemPolicy(DescribeFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `FileSystemPolicyDescription`
+- **Result**: `Task<ApiResult<FileSystemPolicyDescription, DescribeFileSystemPolicyError>> DescribeFileSystemPolicyAsResult(DescribeFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFileSystemPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Policy` · Source: `src/AmazonEfs/Api/Policy.cs` · 3 operatio
 - **Signature**: `PutFileSystemPolicy(PutFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FileSystemId`
 - **Returns**: `FileSystemPolicyDescription`
+- **Result**: `Task<ApiResult<FileSystemPolicyDescription, PutFileSystemPolicyError>> PutFileSystemPolicyAsResult(PutFileSystemPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutFileSystemPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequest([NotNullWhen(true)] out BadRequest? value)` [400] · `TryGetFileSystemNotFound([NotNullWhen(true)] out FileSystemNotFound? value)` [404] · `TryGetIncorrectFileSystemLifeCycleState([NotNullWhen(true)] out IncorrectFileSystemLifeCycleState? value)` [409] · `TryGetInternalServerError([NotNullWhen(true)] out InternalServerError? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
